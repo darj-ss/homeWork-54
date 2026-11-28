@@ -2,10 +2,11 @@ import { useState } from 'react'
 import PlayingDesk from './components/playingDesk/playingDesk.tsx'
 
 import './App.css'
+
 interface Block {
   hasItem: boolean;
   clicked: boolean;
-  key: string;
+  id: string;
 }
 
 const App = () => {
@@ -16,7 +17,7 @@ const App = () => {
         const block = {
           hasItem: false,
           clicked: false,
-          key: crypto.randomUUID()
+          id: crypto.randomUUID()
         }
         desk.push(block);
       }
@@ -25,11 +26,22 @@ const App = () => {
     desk[randomIndex].hasItem = true;
     return desk;
   };
-  const [blocks, setBlocks] = useState(makeDesk);
+    const [blocks, setBlocks] = useState(makeDesk);
+
+  const handleClick = (id: string) => {
+      const copyDesk: Block[] = [...blocks];
+      const index = copyDesk.findIndex(block => block.id === id);
+      if (index > -1) {
+          const updatedBlock: Block = {...copyDesk[index], clicked: true};
+
+          copyDesk[index] = updatedBlock;
+          setBlocks(copyDesk);
+      }
+  };
 
   return (
     <>
-      <PlayingDesk blocksArr={blocks}/>
+      <PlayingDesk blocksArr={blocks} handleClick={handleClick} />
     </>
   )
 }
