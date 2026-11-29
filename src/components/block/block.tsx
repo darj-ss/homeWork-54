@@ -16,7 +16,7 @@ const Block = (props: Props) => {
         blockClasses.push('block-has-item');
     }
     return (
-        <div className={blockClasses.join(' ')}
+        <div className={ blockClasses.join(' ') }
              onClick={ props.handleBlockClick }></div>
     )
 }
