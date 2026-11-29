@@ -5,3 +5,20 @@
     border-radius: 3px;
     background-color: var(--block);
 }
+.block.block-clicked {
+    background-color: transparent;
+}
+.block.block-has-item {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+.block.block-has-item::before {
+    content: "O";
+    position: absolute;
+    display: none;
+}
+.block.block-clicked.block-has-item::before {
+    display: inline-block;
+}

@@ -6,7 +6,6 @@ interface Props {
     handleClick: (id: string) => void;
 }
 const PlayingDesk = (props: Props) => {
-
     return (
         <div className="playing-desk">
             {props.blocksArr.map((block) => {
