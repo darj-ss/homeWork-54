@@ -30,34 +30,48 @@ const App = () => {
         return desk;
     };
     const [blocks, setBlocks] = useState<Block[]>(makeDesk);
-    const [tries, setTries] = useState<Block[]>([]);
+    const [tries, setTries] = useState<number>(0);
+    const [isFound, setIsFound] = useState<boolean>(false);
 
-  const handleClick = (id: string) => {
-      const copyDesk: Block[] = [...blocks];
-      const index = copyDesk.findIndex(block => block.id === id);
+    const handleClick = (id: string) => {
+        if (isFound) {
+            alert('The item has already been found! Click "reset" to start over.');
+            return;
+        }
+        const copyDesk: Block[] = [...blocks];
+        const index = copyDesk.findIndex(block => block.id === id);
 
-      if (index > -1 && !copyDesk[index].clicked) {
-          const updatedBlock: Block = {...copyDesk[index], clicked: true};
-          const triesArrCopy: Block[] = [...tries];
+        if (index <= -1) {
+            alert(`Could not find ${id} desk`);
+            return;
+        }
 
-          copyDesk[index] = updatedBlock;
-          triesArrCopy.push(updatedBlock);
+        if (!copyDesk[index].clicked) {
+            const updatedBlock: Block = {...copyDesk[index], clicked: true};
+            copyDesk[index] = updatedBlock;
 
-          setBlocks(copyDesk);
-          setTries(triesArrCopy);
-      }
-  };
-  const resetGame = () => {
-      setBlocks(makeDesk);
-      setTries([]);
-  }
+            setBlocks(copyDesk);
+            setTries(prev => prev + 1);
 
-  return (
-    <>
-        <PlayingDesk blocksArr={ blocks } handleClick={ handleClick } />
-        <TryCounter tries={ tries.length }/>
-        <ResetButton resetHandle={ resetGame } />
-    </>
-  )
+            if (updatedBlock.clicked && updatedBlock.hasItem) {
+                alert('You found a hidden item!');
+                setIsFound(true);
+                return;
+            }
+        }
+    };
+    const resetGame = () => {
+        setBlocks(makeDesk);
+        setTries(0);
+        setIsFound(false);
+    }
+
+    return (
+        <div className="container">
+            <PlayingDesk blocksArr={ blocks } handleClick={ handleClick } />
+            <TryCounter tries={ tries }/>
+            <ResetButton resetHandle={ resetGame } />
+        </div>
+    )
 }
 export default App

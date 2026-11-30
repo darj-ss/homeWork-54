@@ -4,7 +4,7 @@ import type {MouseEventHandler} from "react";
 interface Props {
     hasItem: boolean;
     clicked: boolean;
-    handleBlockClick: MouseEventHandler;
+    handleBlockClick: MouseEventHandler<HTMLDivElement>;
 }
 
 const Block = (props: Props) => {
@@ -15,6 +15,7 @@ const Block = (props: Props) => {
     if (props.hasItem) {
         blockClasses.push('block-has-item');
     }
+
     return (
         <div className={ blockClasses.join(' ') }
              onClick={ props.handleBlockClick }></div>

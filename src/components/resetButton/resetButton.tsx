@@ -2,7 +2,7 @@ import './resetButton.css'
 import type {MouseEventHandler} from "react";
 
 interface Props {
-    resetHandle: MouseEventHandler;
+    resetHandle: MouseEventHandler<HTMLButtonElement>;
 }
 const ResetButton = (props: Props) => {
     return (
